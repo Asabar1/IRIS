@@ -1,15 +1,23 @@
-# Iris
+# IRIS
 
-Handheld voice companion for blind and visually impaired users. Iris runs on a
-Raspberry Pi 5 (or a laptop in mock mode) and talks through Google’s Gemini
-Live API: hold Talk to speak, get short spoken answers, use the camera for
-scene and text help, get walking directions, record incidents, and send an
-emergency email with live location.
+IRIS is a handheld voice assistant for blind and visually impaired people. Point the camera at a sign, hold the Talk button, and ask, “What does this sign say?” IRIS reads the text aloud. If part of the sign is cut off, it can ask you to move the camera and try again.
 
-Domain code lives under `location/`, `vision/`, `gemini/`, and `peripherals/`.
-`interfaces.py` defines the async hardware boundary and audio/video frame
-formats. Laptop development uses webcam, mic, speaker, and keyboard drivers in
-`peripherals/mock.py`.
+Our team built IRIS for ECE 441 at Illinois Institute of Technology using a Raspberry Pi 5, Python, and the Gemini Live API.
+
+[Read the final team report (PDF)](./Final%20Report.pdf) · [Setup](#setup) · [Controls](#controls)
+
+<p align="center">
+  <img src="./iris-prototype.jpg" width="335" alt="IRIS prototype with a Raspberry Pi, camera, five tactile buttons, speaker, and battery wired together on a workbench">
+</p>
+
+## My contributions
+
+I’m Abdulrahim Sabar. My work on IRIS focused on how the device responds when a user needs help.
+
+- **Reading and translation.** I added digital zoom, refocusing, and a camera check so IRIS could ask for a clearer view when text was hard to read. I also worked on spoken translation.
+- **Emergency alerts.** I connected the five-second SOS button hold to an email alert and used the GPS data to include a map link when a location was available. The alert works independently of Gemini and needs internet access to send the email.
+- **Recording.** I fixed a microphone conflict by having the recorder use a copy of the audio IRIS was already capturing.
+- **Security.** I tested dashboard access from inside and outside our network, reviewed account permissions, and documented a file-permission issue with the emergency contacts.
 
 ## Features
 
@@ -134,6 +142,11 @@ Pillow). If OpenCV elsewhere fails with `libopenblas.so.0`, install
 `sudo apt install libopenblas0`.
 
 ## Project layout
+
+Domain code lives under `location/`, `vision/`, `gemini/`, and `peripherals/`.
+`interfaces.py` defines the async hardware boundary and audio/video frame
+formats. Laptop development uses webcam, mic, speaker, and keyboard drivers in
+`peripherals/mock.py`.
 
 | Path | Role |
 |------|------|
